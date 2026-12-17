@@ -17,7 +17,7 @@ program.command(
 
 program.command(
   'in-renamed',
-  'Refactor imports to other files in remaned files.'
+  'Refactor imports to other files in renamed files.'
 )
 
 program.parse(process.argv)
