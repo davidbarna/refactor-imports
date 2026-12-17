@@ -72,7 +72,3 @@ refactorImportsFromRenamedWithGitStatus('./src ./test/**/*.spec.js').then(
   }
 )
 ```
-
-## Feature flags
-
-- `REFACTOR_IMPORTS_PROGRESS_SUMMARY` (default `true`): set it to `false` to hide the one-line summary after each step.
