@@ -3,6 +3,9 @@
   "version": "0.1.2",
   "description": "Refactor imports of renamed files.",
   "main": "lib/index.js",
+  "scripts": {
+    "test": "node test/flags.test.js"
+  },
   "bin": {
     "refactor-imports": "./bin/refactor-imports.js"
   },
