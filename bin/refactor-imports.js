@@ -6,7 +6,7 @@ const version = pkg.version
 
 program.version(version, '    --version')
 
-program.command('default', 'Fix all imports from renamed files and in them.', {
+program.command('default', 'Refactor imports in renamed files and imports pointing to them.', {
   isDefault: true
 })
 
@@ -17,7 +17,7 @@ program.command(
 
 program.command(
   'in-renamed',
-  'Refactor imports to other files in remaned files.'
+  'Refactor imports inside renamed files.'
 )
 
 program.parse(process.argv)
