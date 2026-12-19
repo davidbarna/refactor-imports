@@ -6,6 +6,9 @@
   "bin": {
     "refactor-imports": "./bin/refactor-imports.js"
   },
+  "scripts": {
+    "test": "node --test"
+  },
   "keywords": [
     "refactor",
     "rename",
