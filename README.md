@@ -22,6 +22,8 @@ $ refactor-imports ./src ./test/**/*.spec.js
 
 All imports in your renamed files will be refactored, as well as external imports pointing to the renamed files.
 
+When it finishes, it lists each file whose imports changed, then a total.
+
 ## Other commands
 
 ### in-renamed
