@@ -2,8 +2,8 @@
 
 const program = require('commander')
 const path = require('path')
-const { showError } = require('@s-ui/helpers/cli')
 const { refactorImportsInRenamedWithGitStatus } = require('../lib/index.js')
+const { handleCliError } = require('../lib/utils/cli')
 
 const cwd = process.cwd()
 const helpMessage = `  Description:
@@ -22,4 +22,4 @@ program
   })
   .parse(process.argv)
 
-refactorImportsInRenamedWithGitStatus().catch(showError)
+refactorImportsInRenamedWithGitStatus().catch(handleCliError)

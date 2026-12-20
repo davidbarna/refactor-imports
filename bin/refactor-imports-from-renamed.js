@@ -2,8 +2,8 @@
 
 const program = require('commander')
 const path = require('path')
-const { showError } = require('@s-ui/helpers/cli')
 const { refactorImportsFromRenamedWithGitStatus } = require('../lib/index.js')
+const { handleCliError } = require('../lib/utils/cli')
 
 const cwd = process.cwd()
 const helpMessage = `  Description:
@@ -21,4 +21,4 @@ program
   .on('--help', () => console.log(helpMessage))
   .parse(process.argv)
 
-refactorImportsFromRenamedWithGitStatus(program.args.join(' ')).catch(showError)
+refactorImportsFromRenamedWithGitStatus(program.args.join(' ')).catch(handleCliError)
