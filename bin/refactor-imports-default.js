@@ -20,4 +20,8 @@ program
   .on('--help', () => console.log(helpMessage))
   .parse(process.argv)
 
-refactorImportsWithGitStatus(program.args.join(' ')).catch(showError)
+refactorImportsWithGitStatus(program.args.join(' '))
+  .then(refactored => {
+    if (!refactored) process.exitCode = 1
+  })
+  .catch(showError)

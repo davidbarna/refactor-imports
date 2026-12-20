@@ -22,4 +22,8 @@ program
   })
   .parse(process.argv)
 
-refactorImportsInRenamedWithGitStatus().catch(showError)
+refactorImportsInRenamedWithGitStatus()
+  .then(refactored => {
+    if (!refactored) process.exitCode = 1
+  })
+  .catch(showError)
