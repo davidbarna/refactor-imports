@@ -16,6 +16,9 @@
   ],
   "author": "David Almeida <davidbarna@gmail.com>",
   "license": "MIT",
+  "scripts": {
+    "test": "node --test \"test/**/*.spec.js\""
+  },
   "dependencies": {
     "@s-ui/helpers": "1",
     "babylon": "6.18.0",
