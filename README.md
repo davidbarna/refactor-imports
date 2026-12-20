@@ -40,6 +40,8 @@ Refactor only imports in other files that are pointing to your renamed files.
 $ refactor-imports from-renamed ./src ./test/**/*.spec.js
 ```
 
+If any of the given paths does not exist, the command prints `Path not found: <path>` in red and exits with code 1 before doing any work.
+
 ## API
 
 You can also use it from js:
