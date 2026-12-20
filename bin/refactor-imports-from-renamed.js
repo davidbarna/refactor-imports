@@ -1,7 +1,9 @@
 /* eslint no-console:0 */
 
+const fs = require('fs')
 const program = require('commander')
 const path = require('path')
+require('colors')
 const { showError } = require('@s-ui/helpers/cli')
 const { refactorImportsFromRenamedWithGitStatus } = require('../lib/index.js')
 
@@ -20,5 +22,11 @@ program
   .usage('[options] <file ...>')
   .on('--help', () => console.log(helpMessage))
   .parse(process.argv)
+
+const notFoundPath = program.args.find(filePath => !fs.existsSync(filePath))
+if (notFoundPath) {
+  console.error(`Path not found: ${notFoundPath}`.red)
+  process.exit(1)
+}
 
 refactorImportsFromRenamedWithGitStatus(program.args.join(' ')).catch(showError)
