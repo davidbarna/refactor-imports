@@ -22,6 +22,18 @@ $ refactor-imports ./src ./test/**/*.spec.js
 
 All imports in your renamed files will be refactored, as well as external imports pointing to the renamed files.
 
+### Options
+
+#### `-q, --quiet`
+
+Hides the per-file output and prints only the summary. Useful on large repositories, where one line per file floods CI logs. Place it after the command name, or after the paths for the default command:
+
+```sh
+$ refactor-imports ./src --quiet
+$ refactor-imports from-renamed --quiet ./src
+$ refactor-imports in-renamed --quiet
+```
+
 ## Other commands
 
 ### in-renamed

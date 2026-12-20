@@ -16,8 +16,11 @@ const helpMessage = `  Description:
   $ refactor-imports src test`
 
 program
-  .usage('<file ...>', 'src')
+  .usage('[options] <file ...>', 'src')
+  .option('-q, --quiet', 'Only print the summary, hiding the per-file output')
   .on('--help', () => console.log(helpMessage))
   .parse(process.argv)
 
-refactorImportsWithGitStatus(program.args.join(' ')).catch(showError)
+refactorImportsWithGitStatus(program.args.join(' '), {
+  quiet: program.quiet
+}).catch(showError)
