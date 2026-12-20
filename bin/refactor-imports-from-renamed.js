@@ -2,6 +2,8 @@
 
 const program = require('commander')
 const path = require('path')
+const fs = require('fs')
+require('colors')
 const { showError } = require('@s-ui/helpers/cli')
 const { refactorImportsFromRenamedWithGitStatus } = require('../lib/index.js')
 
@@ -16,9 +18,19 @@ const helpMessage = `  Description:
   $ refactor-imports from-renamed .
   $ refactor-imports from-renamed src test`
 
+const isGlob = arg => /[*?[\]{}]/.test(arg)
+
 program
   .usage('[options] <file ...>')
   .on('--help', () => console.log(helpMessage))
   .parse(process.argv)
+
+const missingPath = program.args.find(
+  arg => !isGlob(arg) && !fs.existsSync(arg)
+)
+if (missingPath) {
+  console.error(`Path not found: ${missingPath}`.red)
+  process.exit(1)
+}
 
 refactorImportsFromRenamedWithGitStatus(program.args.join(' ')).catch(showError)
