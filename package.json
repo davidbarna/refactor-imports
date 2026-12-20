@@ -14,6 +14,9 @@
     "imports",
     "javascript"
   ],
+  "scripts": {
+    "test": "node --test"
+  },
   "author": "David Almeida <davidbarna@gmail.com>",
   "license": "MIT",
   "dependencies": {

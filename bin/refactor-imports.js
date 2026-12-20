@@ -5,6 +5,7 @@ const pkg = require('../package.json')
 const version = pkg.version
 
 program.version(version, '    --version')
+program.allowUnknownOption()
 
 program.command('default', 'Fix all imports from renamed files and in them.', {
   isDefault: true
