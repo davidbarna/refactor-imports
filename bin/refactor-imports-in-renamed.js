@@ -22,4 +22,4 @@ program
   })
   .parse(process.argv)
 
-refactorImportsInRenamedWithGitStatus().catch(showError)
+refactorImportsInRenamedWithGitStatus().catch(({ message }) => showError(message))

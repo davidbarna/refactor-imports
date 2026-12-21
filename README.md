@@ -12,7 +12,7 @@ $ npm install -g refactor-js-imports
 
 ## Usage
 
-Stage the files that where renamed. `refactor-imports` will list renamed files from `git status` command.
+Stage the files that where renamed. `refactor-imports` will list renamed files from `git status` command. If no renamed files are staged, it exits with code 1 and asks you to stage your renames with `git mv` first.
 
 Run the command on the folders to refactor:
 
