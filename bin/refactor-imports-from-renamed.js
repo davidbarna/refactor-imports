@@ -18,7 +18,14 @@ const helpMessage = `  Description:
 
 program
   .usage('[options] <file ...>')
+  .option('--json', 'Print the result as JSON')
   .on('--help', () => console.log(helpMessage))
   .parse(process.argv)
 
-refactorImportsFromRenamedWithGitStatus(program.args.join(' ')).catch(showError)
+refactorImportsFromRenamedWithGitStatus(program.args.join(' '), {
+  silent: program.json
+})
+  .then(report => {
+    if (program.json) console.log(JSON.stringify(report))
+  })
+  .catch(showError)

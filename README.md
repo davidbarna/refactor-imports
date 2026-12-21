@@ -28,6 +28,15 @@ To print the installed version (useful for bug reports), use `--version` or `-v`
 $ refactor-imports --version
 ```
 
+To print the result as JSON (useful for scripts), use `--json`:
+
+```sh
+$ refactor-imports --json ./src
+{"files":[{"path":"src/bar.js","importsRewritten":2},{"path":"src/new/foo.js","importsRewritten":1}]}
+```
+
+The JSON object is printed once, at the end of the run, and it is the only output: the progress lines are not printed. `files` lists the files that had imports rewritten, with the number of imports rewritten in each one, using paths relative to the current folder. `--json` works with every command.
+
 ## Other commands
 
 ### in-renamed
@@ -77,4 +86,11 @@ refactorImportsFromRenamedWithGitStatus('./src ./test/**/*.spec.js').then(
     console.log('Files renamed successfully !')
   }
 )
+```
+
+Each function resolves with the same object printed by `--json`. Pass `{ silent: true }` as last argument to hide the progress output:
+
+```js
+import { refactorImportsWithGitStatus } from 'refactor-js-imports'
+const { files } = await refactorImportsWithGitStatus('./src', { silent: true })
 ```

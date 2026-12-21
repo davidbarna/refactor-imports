@@ -20,4 +20,8 @@ program.command(
   'Refactor imports to other files in remaned files.'
 )
 
-program.parse(process.argv)
+// Commander 2 forwards only the options placed after a subcommand,
+// so --json is moved to the end of the arguments
+const args = process.argv.slice(2).filter(arg => arg !== '--json')
+const json = process.argv.includes('--json') ? ['--json'] : []
+program.parse([...process.argv.slice(0, 2), ...args, ...json])
