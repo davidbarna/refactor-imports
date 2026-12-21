@@ -14,7 +14,8 @@ const helpMessage = `  Description:
 
   Examples:
   $ refactor-imports from-renamed .
-  $ refactor-imports from-renamed src test`
+  $ refactor-imports from-renamed src test
+  $ refactor-imports from-renamed './test/**/*.spec.js'`
 
 program
   .usage('[options] <file ...>')
