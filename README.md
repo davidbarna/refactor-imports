@@ -22,6 +22,20 @@ $ refactor-imports ./src ./test/**/*.spec.js
 
 All imports in your renamed files will be refactored, as well as external imports pointing to the renamed files.
 
+### Quiet mode
+
+By default every renamed file is listed while it is processed. On big repositories that output can flood the terminal, so pass `--quiet` (or `-q`) to hide the per-file lines and print only the final summary and any errors:
+
+```sh
+$ refactor-imports --quiet ./src ./test/**/*.spec.js
+```
+
+The flag also works with the `in-renamed` and `from-renamed` commands:
+
+```sh
+$ refactor-imports in-renamed --quiet
+```
+
 ## Other commands
 
 ### in-renamed

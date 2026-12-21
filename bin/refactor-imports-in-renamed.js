@@ -17,9 +17,15 @@ const helpMessage = `  Description:
 
 program
   .usage('[options]')
+  .option(
+    '-q, --quiet',
+    'hide per-file output, only print the summary and errors'
+  )
   .on('--help', () => {
     console.log(helpMessage)
   })
   .parse(process.argv)
 
-refactorImportsInRenamedWithGitStatus().catch(showError)
+refactorImportsInRenamedWithGitStatus({
+  quiet: program.quiet
+}).catch(showError)
