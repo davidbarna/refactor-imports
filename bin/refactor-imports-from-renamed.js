@@ -4,6 +4,7 @@ const program = require('commander')
 const path = require('path')
 const { showError } = require('@s-ui/helpers/cli')
 const { refactorImportsFromRenamedWithGitStatus } = require('../lib/index.js')
+const { getMissingPaths } = require('../lib/utils/paths.js')
 
 const cwd = process.cwd()
 const helpMessage = `  Description:
@@ -20,5 +21,13 @@ program
   .usage('[options] <file ...>')
   .on('--help', () => console.log(helpMessage))
   .parse(process.argv)
+
+const missingPaths = getMissingPaths(program.args)
+if (missingPaths.length) {
+  missingPaths.forEach(missingPath =>
+    console.error(`Path not found: ${missingPath}`)
+  )
+  process.exit(2)
+}
 
 refactorImportsFromRenamedWithGitStatus(program.args.join(' ')).catch(showError)
