@@ -32,6 +32,12 @@ Refactor only imports inside your renamed files.
 $ refactor-imports in-renamed
 ```
 
+Use `--dry-run` to preview the changes without writing any file. It prints each renamed file and the imports it would change:
+
+```sh
+$ refactor-imports in-renamed --dry-run
+```
+
 ### from-renamed
 
 Refactor only imports in other files that are pointing to your renamed files.
@@ -60,6 +66,12 @@ import { refactorImportsInRenamedWithGitStatus } from 'refactor-js-imports'
 refactorImportsInRenamedWithGitStatus().then(() => {
   console.log('Files renamed successfully !')
 })
+```
+
+Pass `{ dryRun: true }` to only print the imports that would change, like `--dry-run`:
+
+```js
+refactorImportsInRenamedWithGitStatus({ dryRun: true })
 ```
 
 Equivalent to `refactor-imports from-renamed ./src ./test/**/*.spec.js` command:

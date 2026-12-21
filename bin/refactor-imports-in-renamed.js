@@ -13,13 +13,20 @@ const helpMessage = `  Description:
       import bar from './src/new/path/to/bar'; becomes import bar from './bar';
 
   Examples:
-  $ refactor-imports in-renamed`
+  $ refactor-imports in-renamed
+  $ refactor-imports in-renamed --dry-run`
 
 program
   .usage('[options]')
+  .option(
+    '--dry-run',
+    'Print the imports that would change, without writing any file'
+  )
   .on('--help', () => {
     console.log(helpMessage)
   })
   .parse(process.argv)
 
-refactorImportsInRenamedWithGitStatus().catch(showError)
+refactorImportsInRenamedWithGitStatus({ dryRun: program.dryRun }).catch(
+  showError
+)
