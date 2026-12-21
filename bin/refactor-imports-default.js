@@ -20,4 +20,11 @@ program
   .on('--help', () => console.log(helpMessage))
   .parse(process.argv)
 
-refactorImportsWithGitStatus(program.args.join(' ')).catch(showError)
+const startTime = Date.now()
+
+refactorImportsWithGitStatus(program.args.join(' '))
+  .then(renamedCount => {
+    const elapsedSeconds = ((Date.now() - startTime) / 1000).toFixed(1)
+    console.log(`\nRefactored imports in ${renamedCount} files in ${elapsedSeconds} s`)
+  })
+  .catch(showError)
