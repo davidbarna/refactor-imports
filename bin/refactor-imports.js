@@ -4,7 +4,7 @@ const program = require('commander')
 const pkg = require('../package.json')
 const version = pkg.version
 
-program.version(version, '-v, --version')
+program.version(version, '    --version')
 
 program.command('default', 'Fix all imports from renamed files and in them.', {
   isDefault: true
