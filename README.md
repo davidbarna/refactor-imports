@@ -22,6 +22,12 @@ $ refactor-imports ./src ./test/**/*.spec.js
 
 All imports in your renamed files will be refactored, as well as external imports pointing to the renamed files.
 
+To print the installed version (useful for bug reports), use `--version` or `-v`:
+
+```sh
+$ refactor-imports --version
+```
+
 ## Other commands
 
 ### in-renamed
