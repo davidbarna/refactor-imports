@@ -22,6 +22,12 @@ $ refactor-imports ./src ./test/**/*.spec.js
 
 All imports in your renamed files will be refactored, as well as external imports pointing to the renamed files.
 
+Files inside `node_modules` folders are skipped by default. To refactor them too, use `--include-node-modules`:
+
+```sh
+$ refactor-imports ./src --include-node-modules
+```
+
 To print the installed version (useful for bug reports), use `--version` or `-v`:
 
 ```sh
@@ -58,6 +64,8 @@ refactorImportsWithGitStatus('./src ./test/**/*.spec.js').then(() => {
   console.log('Files renamed successfully !')
 })
 ```
+
+The second argument accepts `{ includeNodeModules: true }` to refactor files inside `node_modules` folders too (skipped by default).
 
 Equivalent to `refactor-imports in-renamed` command:
 
