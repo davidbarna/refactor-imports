@@ -2,7 +2,10 @@
 
 const program = require('commander')
 const { showError } = require('@s-ui/helpers/cli')
-const { refactorImportsWithGitStatus } = require('../lib/index.js')
+const {
+  NoRenamedFilesError,
+  refactorImportsWithGitStatus
+} = require('../lib/index.js')
 
 const cwd = process.cwd()
 const helpMessage = `  Description:
@@ -20,4 +23,6 @@ program
   .on('--help', () => console.log(helpMessage))
   .parse(process.argv)
 
-refactorImportsWithGitStatus(program.args.join(' ')).catch(showError)
+refactorImportsWithGitStatus(program.args.join(' ')).catch(e =>
+  e instanceof NoRenamedFilesError ? process.exit(1) : showError(e)
+)
