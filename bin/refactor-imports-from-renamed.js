@@ -14,11 +14,18 @@ const helpMessage = `  Description:
 
   Examples:
   $ refactor-imports from-renamed .
-  $ refactor-imports from-renamed src test`
+  $ refactor-imports from-renamed src test
+  $ refactor-imports from-renamed --dry-run src`
 
 program
   .usage('[options] <file ...>')
+  .option(
+    '--dry-run',
+    'Print the files and imports that would change, without writing them'
+  )
   .on('--help', () => console.log(helpMessage))
   .parse(process.argv)
 
-refactorImportsFromRenamedWithGitStatus(program.args.join(' ')).catch(showError)
+refactorImportsFromRenamedWithGitStatus(program.args.join(' '), {
+  dryRun: program.dryRun
+}).catch(showError)
