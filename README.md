@@ -28,6 +28,13 @@ To print the installed version (useful for bug reports), use `--version` or `-v`
 $ refactor-imports --version
 ```
 
+To print output without colours (useful for CI logs), use `--no-color` or set the `NO_COLOR` environment variable:
+
+```sh
+$ refactor-imports --no-color ./src
+$ NO_COLOR=1 refactor-imports ./src
+```
+
 ## Other commands
 
 ### in-renamed

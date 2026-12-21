@@ -17,6 +17,7 @@ const helpMessage = `  Description:
 
 program
   .usage('[options]')
+  .option('--no-color', 'Disable coloured output (also honoured via NO_COLOR)')
   .on('--help', () => {
     console.log(helpMessage)
   })

@@ -20,7 +20,7 @@
   "author": "David Almeida <davidbarna@gmail.com>",
   "license": "MIT",
   "dependencies": {
-    "@s-ui/helpers": "1",
+    "@s-ui/helpers": "1.19.0",
     "babylon": "6.18.0",
     "colors": "1.2.1",
     "commander": "2.9.0",
