@@ -2,7 +2,7 @@
 
 const program = require('commander')
 const path = require('path')
-const { showError } = require('@s-ui/helpers/cli')
+const { showCliError } = require('../lib/utils/errors')
 const { refactorImportsInRenamedWithGitStatus } = require('../lib/index.js')
 
 const cwd = process.cwd()
@@ -22,4 +22,4 @@ program
   })
   .parse(process.argv)
 
-refactorImportsInRenamedWithGitStatus().catch(showError)
+refactorImportsInRenamedWithGitStatus().catch(showCliError)

@@ -1,7 +1,7 @@
 /* eslint no-console:0 */
 
 const program = require('commander')
-const { showError } = require('@s-ui/helpers/cli')
+const { showCliError } = require('../lib/utils/errors')
 const { refactorImportsWithGitStatus } = require('../lib/index.js')
 
 const cwd = process.cwd()
@@ -20,4 +20,4 @@ program
   .on('--help', () => console.log(helpMessage))
   .parse(process.argv)
 
-refactorImportsWithGitStatus(program.args.join(' ')).catch(showError)
+refactorImportsWithGitStatus(program.args.join(' ')).catch(showCliError)
