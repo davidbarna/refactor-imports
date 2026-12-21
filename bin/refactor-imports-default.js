@@ -3,6 +3,7 @@
 const program = require('commander')
 const { showError } = require('@s-ui/helpers/cli')
 const { refactorImportsWithGitStatus } = require('../lib/index.js')
+const { withVersionHeader } = require('../lib/utils/help.js')
 
 const cwd = process.cwd()
 const helpMessage = `  Description:
@@ -15,6 +16,7 @@ const helpMessage = `  Description:
   $ refactor-imports .
   $ refactor-imports src test`
 
+withVersionHeader(program)
 program
   .usage('<file ...>', 'src')
   .on('--help', () => console.log(helpMessage))

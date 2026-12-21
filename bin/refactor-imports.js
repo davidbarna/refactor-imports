@@ -2,8 +2,10 @@
 
 const program = require('commander')
 const pkg = require('../package.json')
+const { withVersionHeader } = require('../lib/utils/help.js')
 const version = pkg.version
 
+withVersionHeader(program)
 program.version(version, '-v, --version')
 
 program.command('default', 'Fix all imports from renamed files and in them.', {
