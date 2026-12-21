@@ -3,6 +3,7 @@
 const program = require('commander')
 const path = require('path')
 const { showError } = require('@s-ui/helpers/cli')
+const { printSummary } = require('../lib/utils/summary.js')
 const { refactorImportsFromRenamedWithGitStatus } = require('../lib/index.js')
 
 const cwd = process.cwd()
@@ -21,4 +22,6 @@ program
   .on('--help', () => console.log(helpMessage))
   .parse(process.argv)
 
-refactorImportsFromRenamedWithGitStatus(program.args.join(' ')).catch(showError)
+refactorImportsFromRenamedWithGitStatus(program.args.join(' '))
+  .then(printSummary)
+  .catch(showError)
